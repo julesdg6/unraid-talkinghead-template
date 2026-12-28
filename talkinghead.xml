@@ -29,16 +29,17 @@ Mount your work directory to /work, place your source image and audio there, the
 Requires: Nvidia GPU with CUDA support (RTX 3060 or better recommended)&#13;
 Image size: ~16GB (includes PyTorch, CUDA, and all dependencies)</Overview>
   <Category>AI:MediaApp:Video</Category>
-  <WebUI/>
+  <WebUI>http://[IP]:[PORT:8000]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/julesdg6/unraid-talkinghead-template/master/talkinghead.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/julesdg6/unraid-talkinghead-template/master/icon.png</Icon>
-  <ExtraParams>--runtime nvidia --gpus device=0</ExtraParams>
-  <PostArgs>tail -f /dev/null</PostArgs>
+  <ExtraParams>--runtime nvidia --gpus device=0 --entrypoint /opt/venv/bin/python</ExtraParams>
+  <PostArgs>-m ampixa_talkinghead.web.server --host 0.0.0.0 --port 8000 --no-browser</PostArgs>
   <CPUset/>
   <DateInstalled/>
   <DonateText/>
   <DonateLink/>
   <Requires>**Nvidia Driver plugin** and CUDA-capable GPU</Requires>
+  <Config Name="WebUI Port" Target="8000" Default="8000" Mode="tcp" Description="Port for the web interface" Type="Port" Display="always" Required="true" Mask="false">8000</Config>
   <Config Name="Work Directory" Target="/work" Default="/mnt/user/appdata/talkinghead/work" Mode="rw" Description="Directory for source images, audio files, and output videos" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/talkinghead/work</Config>
   <Config Name="TailScale Fallback State Directory" Target="CA_TS_FALLBACK_DIR" Default="/work" Mode="" Description="Fallback container directory for tailscale state information - Added By Community Applications" Type="Variable" Display="advanced" Required="false" Mask="false">/work</Config>
   <TailscaleStateDir/>
