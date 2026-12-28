@@ -33,7 +33,7 @@ Image size: ~16GB (includes PyTorch, CUDA, and all dependencies)</Overview>
   <TemplateURL>https://raw.githubusercontent.com/julesdg6/unraid-talkinghead-template/main/talkinghead.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/julesdg6/unraid-talkinghead-template/main/icon.png</Icon>
   <ExtraParams>--runtime nvidia --gpus device=0</ExtraParams>
-  <PostArgs/>
+  <PostArgs>tail -f /dev/null</PostArgs>
   <CPUset/>
   <DateInstalled/>
   <DonateText/>
