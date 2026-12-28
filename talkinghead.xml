@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>TalkingHead</Name>
+  <Repository>talkinghead:latest</Repository>
+  <Registry>local</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Ampixa/talkinghead/issues</Support>
+  <Project>https://github.com/Ampixa/talkinghead</Project>
+  <ReadMe/>
+  <Overview>TalkingHead: Turn one photo and a speech clip into a lip-synced talking-head video.&#13;
+&#13;
+Give it a portrait image and an audio file, and it renders a video of that character speaking with realistic lip movements. Perfect for educational content, avatars, or animated presentations.&#13;
+&#13;
+Features:&#13;
+- Single photo + audio → lip-synced video&#13;
+- Real-time rendering on modest hardware (RTX 3060 tested)&#13;
+- Head motion and expression control&#13;
+- Background removal with rembg integration&#13;
+- Vertical (1080x1920) or square output&#13;
+&#13;
+Usage:&#13;
+Mount your work directory to /work, place your source image and audio there, then run:&#13;
+  docker exec -it TalkingHead /opt/venv/bin/python -c "from ampixa_talkinghead import Avatar; Avatar('/work/source.jpg').speak('/work/audio.wav', '/work/output.mp4')"&#13;
+&#13;
+Requires: Nvidia GPU with CUDA support (RTX 3060 or better recommended)&#13;
+Image size: ~16GB (includes PyTorch, CUDA, and all dependencies)</Overview>
+  <Category>AI:MediaApp:Video</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/julesd-dev/unraid-talkinghead-template/main/talkinghead.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/julesd-dev/unraid-talkinghead-template/main/icon.png</Icon>
+  <ExtraParams>--runtime nvidia --gpus device=0</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>**Nvidia Driver plugin** and CUDA-capable GPU</Requires>
+  <Config Name="Work Directory" Target="/work" Default="/mnt/user/appdata/talkinghead/work" Mode="rw" Description="Directory for source images, audio files, and output videos" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/talkinghead/work</Config>
+  <Config Name="TailScale Fallback State Directory" Target="CA_TS_FALLBACK_DIR" Default="/work" Mode="" Description="Fallback container directory for tailscale state information - Added By Community Applications" Type="Variable" Display="advanced" Required="false" Mask="false">/work</Config>
+  <TailscaleStateDir/>
+</Container>
